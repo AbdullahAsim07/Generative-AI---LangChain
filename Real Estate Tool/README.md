@@ -4,7 +4,7 @@
 
 # 🏡 Real Estate Research Assistant
 
-![Typing animation](https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1100&color=2E8B57&center=true&vCenter=true&width=700&lines=Collect+real-estate+web+pages;Split+content+into+searchable+chunks;Retrieve+relevant+passages;Ask+questions+with+sources)
+![Typing animation](https://readme-typin<g-svg.demolab.com?font=Fira+Code&size=18&pause=1100&color=2E8B57&center=true&vCenter=true&width=700&lines=Collect+real-estate+web+pages;Split+content+into+searchable+chunks;Retrieve+relevant+passages;Ask+questions+with+sources)
 
 **A source-grounded question-answering project using retrieval-augmented generation (RAG).**
 

@@ -62,7 +62,7 @@ def initialize_components():
     # 🛠️ FIX 1: Stable deployment configuration framework standard mapping
     if llm is None:
         llm = ChatGroq(
-            model="llama-3.1-70b-versatile",  # Complex structure processing ke liye behtar model
+            model="qwen/qwen3.8-27b",  # Complex structure processing ke liye behtar model
             temperature=0.1,  # Facts extraction ke liye temperature kam rakha
             groq_api_key=os.getenv("GROQ_API_KEY")
         )
@@ -177,27 +177,21 @@ If the information is not directly available, state clearly what data fields are
 Context Dataset:
 {context}
 
-Question: {query}
+Question: {question}
 Structured Report:"""
 
     PROMPT = PromptTemplate(
-        template=custom_prompt_template, input_variables=["context", "query"]
+        template=custom_prompt_template, input_variables=["context", "question"]
     )
      
-    # 🛠️ FIX 3: Custom map instructions standard parsing bypass config
-    # Query se milte-julte 5 chunks retrieve hote hain; chain unhein prompt ke
-    # context mein jor kar LLM ko bhejti hai. ``input_key`` batata hai ke invoke
-    # dictionary mein user query ``query`` key ke neeche milegi. ``stuff`` ka
-    # matlab retrieved chunks ko aik hi prompt mein jama karna hai.
+    # 🛠️ FIX 3: Custom map instructions standard parsing bypass fix
     chain = RetrievalQA.from_chain_type(
         llm=llm,
         chain_type="stuff",
-        retriever=vector_store.as_retriever(search_kwargs={"k": 5}), # zyada chunks bhejega deep analysis k liye
-        input_key="query",
-        chain_type_kwargs={"prompt": PROMPT}
+        retriever=vector_store.as_retriever(search_kwargs={"k": 5}),
+        chain_type_kwargs={"prompt": PROMPT},
+        return_source_documents=True
     )
-    
-    result = chain.invoke({"query": query})
-    return result.get("result", "No answer generated.")
 
-                       
+    result = chain.invoke({"query": query})
+    return result["result"]
