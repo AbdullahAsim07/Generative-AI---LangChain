@@ -1,5 +1,5 @@
 [project]
-name = "real-estate-tool"
+name = "Real Estate Tool"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -17,7 +17,7 @@ dependencies = [
 
 [project.scripts]
 # Is tarah se theek karein:
-"real-estate-tool" = "real-estate-tool:main"
+"Real Estate Tool" = "Real Estate Tool:main"
 
 
 
