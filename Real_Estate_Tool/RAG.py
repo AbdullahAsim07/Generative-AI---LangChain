@@ -191,7 +191,7 @@ Structured Report:"""
     chain = RetrievalQA.from_chain_type(
         llm=llm,
         chain_type="stuff",
-        retriever=vector_store.as_retriever(search_kwargs={"k": 3}),
+        retriever=vector_store.as_retriever(search_kwargs={"k": 2}),
         chain_type_kwargs={"prompt": PROMPT},
         return_source_documents=True
     )
