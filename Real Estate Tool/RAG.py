@@ -64,6 +64,9 @@ def initialize_components():
         llm = ChatGroq(
             model="qwen/qwen3.8-27b",  # Complex structure processing ke liye behtar model
             temperature=0.1,  # Facts extraction ke liye temperature kam rakha
+            reasoning_effort="none",
+            timeout=25,
+            max_retries=1,
             groq_api_key=os.getenv("GROQ_API_KEY")
         )
         
@@ -188,7 +191,7 @@ Structured Report:"""
     chain = RetrievalQA.from_chain_type(
         llm=llm,
         chain_type="stuff",
-        retriever=vector_store.as_retriever(search_kwargs={"k": 5}),
+        retriever=vector_store.as_retriever(search_kwargs={"k": 3}),
         chain_type_kwargs={"prompt": PROMPT},
         return_source_documents=True
     )
